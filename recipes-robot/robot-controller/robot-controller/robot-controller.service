@@ -1,0 +1,15 @@
+[Unit]
+Description=Robot motor controller
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/bin/robot-controller
+Environment=PYTHONUNBUFFERED=1
+# Hardware PWM (sysfs) and /dev/gpiochip0 need root
+User=root
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

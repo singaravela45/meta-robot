@@ -1,0 +1,76 @@
+header:
+  version: 14
+
+machine: raspberrypi4-64
+distro: poky
+target: robot-image
+
+repos:
+  meta-robot:
+    layers:
+      .:
+
+  bitbake:
+    url: https://git.openembedded.org/bitbake
+    path: layers/bitbake
+    branch: "2.18"
+    layers: {}
+
+  openembedded-core:
+    url: https://git.openembedded.org/openembedded-core
+    path: layers/openembedded-core
+    branch: wrynose
+    layers:
+      meta:
+
+  meta-yocto:
+    url: https://git.yoctoproject.org/meta-yocto
+    path: layers/meta-yocto
+    branch: wrynose
+    layers:
+      meta-poky:
+
+  meta-openembedded:
+    url: https://git.openembedded.org/meta-openembedded
+    path: layers/meta-openembedded
+    branch: wrynose
+    layers:
+      meta-oe:
+      meta-python:
+
+  meta-raspberrypi:
+    url: https://git.yoctoproject.org/meta-raspberrypi
+    path: layers/meta-raspberrypi
+    branch: wrynose
+    layers:
+      .:
+
+local_conf_header:
+  standard: |
+    CONF_VERSION = "2"
+    PATCHRESOLVE = "noop"
+
+  init: |
+    INIT_MANAGER = "systemd"
+    DISTRO_FEATURES:append = " wifi"
+
+  debug-tweaks: |
+    IMAGE_FEATURES += "empty-root-password allow-empty-password allow-root-login post-install-logging"
+
+  raspberrypi: |
+    LICENSE_FLAGS_ACCEPTED:append = " synaptics-killswitch"
+    IMAGE_FSTYPES = "wic.bz2 wic.bmap"
+    ENABLE_UART="1"
+
+  wifi-config: | 
+    WIFI_SSID = "MyWiFi"
+    WIFI_PSK = "MyPassword-hash"
+    WIFI_COUNTRY = "IN"
+
+bblayers_conf_header:
+  standard: |
+    POKY_BBLAYERS_CONF_VERSION = "2"
+    BBPATH = "${TOPDIR}"
+    BBFILES ?= ""
+
+# Build:  kas build kas-robot.yml
