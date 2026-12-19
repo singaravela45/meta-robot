@@ -7,10 +7,9 @@ Depends on: openembedded-core, meta-openembedded (meta-oe, meta-python), meta-ra
 
 | Recipe | Installs |
 |--------|----------|
-| robot-controller | `/usr/bin/robot-controller` + `robot-controller.service` (port 5000) |
+| robot-controller | `/usr/bin/robot-controller` + `robot-controller.service` (port 5000, direction pins only; no PWM) |
 | robot-web | `/usr/share/robot-web/` + `robot-web.service` (port 8080) |
 | robot-wifi | wlan0 config (WIFI_SSID, WIFI_PSK, WIFI_COUNTRY from local.conf) |
-| rpi-config bbappend | PWM overlay in config.txt |
 | robot-image | image with all of the above |
 
 Build: `bitbake-layers add-layer ../meta-robot && bitbake robot-image`

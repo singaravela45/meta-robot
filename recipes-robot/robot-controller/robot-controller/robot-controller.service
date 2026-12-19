@@ -6,7 +6,7 @@ After=local-fs.target
 Type=simple
 ExecStart=/usr/bin/python3 /usr/bin/robot-controller
 Environment=PYTHONUNBUFFERED=1
-# Hardware PWM (sysfs) and /dev/gpiochip0 need root
+# /dev/gpiochip0 access: run as root
 User=root
 Restart=always
 RestartSec=2
