@@ -1,0 +1,5 @@
+local_conf_header:
+  wifi-config: | 
+    WIFI_SSID = "MyWiFi"
+    WIFI_PSK = "MyPassword-hash"
+    WIFI_COUNTRY = "IN"

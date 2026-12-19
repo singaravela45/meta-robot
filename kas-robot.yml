@@ -62,11 +62,6 @@ local_conf_header:
     IMAGE_FSTYPES = "wic.bz2 wic.bmap"
     ENABLE_UART="1"
 
-  wifi-config: | 
-    WIFI_SSID = "MyWiFi"
-    WIFI_PSK = "MyPassword-hash"
-    WIFI_COUNTRY = "IN"
-
 bblayers_conf_header:
   standard: |
     POKY_BBLAYERS_CONF_VERSION = "2"
