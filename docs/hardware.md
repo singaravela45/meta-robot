@@ -8,16 +8,16 @@ Project 5.3.1 documentation.
 
   Parameter             Official requirement
   --------------------- --------------------------------------------------------
-  Operating system      Ubuntu 24.04 LTS (64-bit)
-  System architecture   x86_64 GNU/Linux
-  RAM                   Minimum 32 GB
-  Processor             Multi-core 64-bit processor (16 CPU cores recommended)
-  Free disk space       Minimum 140 GB
-  Git                   Version 1.8.3.1 or later
-  Python                Version 3.9.0 or later
-  GCC                   Version 10.1 or later
-  GNU Make              Version 4.0 or later
-  GNU tar               Version 1.28 or later
+  Operating system      Ubuntu 24.04 LTS (64-bit)  
+  System architecture   x86_64 GNU/Linux  
+  RAM                   Minimum 32 GB  
+  Processor             Multi-core 64-bit processor (16 CPU cores recommended)  
+  Free disk space       Minimum 140 GB  
+  Git                   Version 1.8.3.1 or later  
+  Python                Version 3.9.0 or later  
+  GCC                   Version 10.1 or later  
+  GNU Make              Version 4.0 or later  
+  GNU tar               Version 1.28 or later  
 
 **Note:** Host requirements vary by Yocto Project release. Check the
 system requirements for the exact release used by the project before
